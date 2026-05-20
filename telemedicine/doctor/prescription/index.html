@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write Prescription - Doctor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/style.css">
+</head>
+<body class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="logo">TeleCare Dr.</div>
+        <nav class="sidebar-nav">
+            <a href="../dashboard/index.html"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="../appointments/index.html"><i class="fas fa-calendar-check"></i> Appointments</a>
+            <a href="index.html" class="active"><i class="fas fa-file-signature"></i> Write Prescription</a>
+            <a href="../profile/index.html"><i class="fas fa-user-md"></i> Profile</a>
+            <a href="#" class="logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2>Write Prescription</h2>
+            <div class="user-profile">
+                <span id="topbar-user-name" style="font-weight:500;"></span>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="card" style="max-width: 700px; margin: 0 auto;">
+                <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-notes-medical"></i> New Prescription</h3>
+                <form id="prescription-form">
+                    <div class="input-group">
+                        <label>Select Patient</label>
+                        <select id="patient-select" required>
+                            <option value="">-- Choose Patient --</option>
+                            <!-- Populated dynamically based on doctor's appointments -->
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Diagnosis</label>
+                        <input type="text" id="diagnosis" required placeholder="e.g. Viral Fever">
+                    </div>
+                    <div class="input-group">
+                        <label>Medicines</label>
+                        <textarea id="medicines" rows="4" required placeholder="1. Paracetamol 500mg - 1x0x1..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Additional Instructions</label>
+                        <textarea id="instructions" rows="2" placeholder="Drink plenty of water..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;"><i class="fas fa-save"></i> Save & Send Prescription</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="../../shared/common.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

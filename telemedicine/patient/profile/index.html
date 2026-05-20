@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - TeleCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/style.css">
+</head>
+<body class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="logo">TeleCare</div>
+        <nav class="sidebar-nav">
+            <a href="../dashboard/index.html"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="../doctors/index.html"><i class="fas fa-user-md"></i> Find Doctors</a>
+            <a href="../book/index.html"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+            <a href="../appointments/index.html"><i class="fas fa-calendar-check"></i> My Appointments</a>
+            <a href="../prescriptions/index.html"><i class="fas fa-file-medical"></i> Prescriptions</a>
+            <a href="../records/index.html"><i class="fas fa-folder-open"></i> Medical Records</a>
+            <a href="index.html" class="active"><i class="fas fa-user"></i> Profile</a>
+            <a href="#" class="logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2><i class="fas fa-user-circle" style="color:var(--primary)"></i> My Profile</h2>
+            <div class="user-profile" style="display:flex; align-items:center;">
+                <span id="topbar-user-name" style="font-weight:500;"></span>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Profile Header Card -->
+            <div class="card" style="text-align:center; margin-bottom:1.5rem; padding:2rem;">
+                <div id="profile-avatar" style="width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, var(--primary), var(--primary-light)); color:white; display:inline-flex; align-items:center; justify-content:center; font-size:2rem; font-weight:bold; margin-bottom:1rem; box-shadow: var(--neon-blue);"></div>
+                <h2 id="profile-display-name" style="margin-bottom:0.3rem;"></h2>
+                <p style="color:var(--text-muted);" id="profile-display-email"></p>
+                <div style="display:flex; justify-content:center; gap:2rem; margin-top:1.2rem;">
+                    <div>
+                        <h3 id="stat-appointments" style="color:var(--primary);">0</h3>
+                        <p style="font-size:0.8rem; color:var(--text-muted);">Appointments</p>
+                    </div>
+                    <div>
+                        <h3 id="stat-rx" style="color:var(--success);">0</h3>
+                        <p style="font-size:0.8rem; color:var(--text-muted);">Prescriptions</p>
+                    </div>
+                    <div>
+                        <h3 id="stat-records" style="color:var(--warning);">0</h3>
+                        <p style="font-size:0.8rem; color:var(--text-muted);">Records</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem;">
+                <!-- Personal Information -->
+                <div class="card">
+                    <h3 style="margin-bottom:1.2rem;"><i class="fas fa-id-card" style="margin-right:8px; color:var(--primary);"></i> Personal Information</h3>
+                    <form id="profile-form">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="prof-name" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Email Address</label>
+                            <input type="email" id="prof-email" required readonly style="background:var(--background); color:var(--text-muted); cursor:not-allowed;">
+                        </div>
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="prof-phone" required>
+                        </div>
+                        <div class="input-group">
+                            <label>New Password (leave blank to keep)</label>
+                            <input type="password" id="prof-password" placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn" style="width:100%; margin-top:0.5rem;"><i class="fas fa-save"></i> Save Changes</button>
+                    </form>
+                </div>
+
+                <!-- Health Information -->
+                <div class="card">
+                    <h3 style="margin-bottom:1.2rem;"><i class="fas fa-heartbeat" style="margin-right:8px; color:var(--danger);"></i> Health Information</h3>
+                    <div class="input-group">
+                        <label>Blood Group</label>
+                        <select id="blood-group">
+                            <option value="">Select</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="dob">
+                    </div>
+                    <div class="input-group">
+                        <label>Gender</label>
+                        <select id="gender">
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Allergies</label>
+                        <textarea id="allergies" rows="2" placeholder="e.g. Penicillin, Peanuts"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Emergency Contact</label>
+                        <input type="tel" id="emergency-contact" placeholder="Emergency phone number">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="../../shared/common.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

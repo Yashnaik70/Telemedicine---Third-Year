@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Consultation - TeleCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/style.css">
+    <style>
+        .video-container {
+            display: flex;
+            height: calc(100vh - 100px);
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        .main-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .self-video {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 200px;
+            height: 150px;
+            background: #333;
+            border-radius: 8px;
+            border: 2px solid white;
+            object-fit: cover;
+        }
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+        .control-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+        .control-btn:hover {
+            background: rgba(255,255,255,0.4);
+        }
+        .control-btn.end-call {
+            background: var(--danger);
+        }
+        .control-btn.end-call:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body class="dashboard-layout">
+    <main class="main-content" style="height: 100vh;">
+        <header class="topbar">
+            <h2><i class="fas fa-video"></i> Consultation Room</h2>
+            <div class="user-profile">
+                <span id="topbar-user-name">Loading...</span>
+            </div>
+        </header>
+
+        <div class="content-wrapper" style="padding: 1rem;">
+            <div class="video-container">
+                <!-- Mock Doctor Video -->
+                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; flex-direction: column;">
+                    <i class="fas fa-user-md" style="font-size: 5rem; margin-bottom: 1rem;"></i>
+                    <h3>Waiting for Doctor...</h3>
+                </div>
+                
+                <!-- Self Camera Preview -->
+                <video id="local-video" class="self-video" autoplay muted playsinline></video>
+
+                <div class="controls">
+                    <button class="control-btn" id="toggle-mic"><i class="fas fa-microphone"></i></button>
+                    <button class="control-btn" id="toggle-cam"><i class="fas fa-video"></i></button>
+                    <button class="control-btn end-call" id="end-call"><i class="fas fa-phone-slash"></i></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="../../shared/common.js"></script>
+    <script type="module">
+        document.addEventListener('DOMContentLoaded', async () => {
+            window.checkAuth(['patient', 'doctor']);
+            
+            const localVideo = document.getElementById('local-video');
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                localVideo.srcObject = stream;
+            } catch (err) {
+                window.showToast("Camera access denied or not available", "error");
+            }
+
+            document.getElementById('end-call').addEventListener('click', () => {
+                const stream = localVideo.srcObject;
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                }
+                window.history.back();
+            });
+        });
+    </script>
+</body>
+</html>

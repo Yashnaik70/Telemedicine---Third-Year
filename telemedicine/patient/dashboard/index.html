@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - TeleCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/style.css">
+</head>
+<body class="dashboard-layout">
+    
+    <aside class="sidebar">
+        <div class="logo">TeleCare</div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="active"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="../doctors/index.html"><i class="fas fa-user-md"></i> Find Doctors</a>
+            <a href="../book/index.html"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+            <a href="../appointments/index.html"><i class="fas fa-calendar-check"></i> My Appointments</a>
+            <a href="../chat/index.html"><i class="fas fa-comments"></i> Chat</a>
+            <a href="../prescriptions/index.html"><i class="fas fa-file-medical"></i> Prescriptions</a>
+            <a href="../records/index.html"><i class="fas fa-folder-open"></i> Medical Records</a>
+            <a href="../profile/index.html"><i class="fas fa-user"></i> Profile</a>
+            <a href="#" class="logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2><i class="fas fa-tachometer-alt" style="color:var(--primary)"></i> Patient Dashboard</h2>
+            <div class="user-profile" style="display:flex; align-items:center;">
+                <span id="topbar-user-name" style="font-weight:500;"></span>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <h3 style="margin-bottom:0.5rem;" id="welcome-name"></h3>
+            <p style="color:var(--text-muted); margin-bottom:1.5rem;">Here's an overview of your health activity.</p>
+
+            <div class="stats-grid">
+                <div class="stat-card neon-pulse">
+                    <h4><i class="fas fa-calendar-alt" style="margin-right:5px;"></i> Total Appointments</h4>
+                    <div class="stat-value" id="stat-total">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4><i class="fas fa-clock" style="margin-right:5px; color:var(--primary);"></i> Upcoming</h4>
+                    <div class="stat-value" style="color:var(--primary);" id="stat-upcoming">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4><i class="fas fa-check-circle" style="margin-right:5px; color:var(--success);"></i> Completed</h4>
+                    <div class="stat-value" style="color:var(--success);" id="stat-completed">0</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-history" style="margin-right:8px; color:var(--primary);"></i> Recent Appointments</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-appointments-table">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="../../shared/common.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

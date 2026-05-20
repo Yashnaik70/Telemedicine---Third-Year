@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Appointments - Doctor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/style.css">
+</head>
+<body class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="logo">TeleCare Dr.</div>
+        <nav class="sidebar-nav">
+            <a href="../dashboard/index.html"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="index.html" class="active"><i class="fas fa-calendar-check"></i> Appointments</a>
+            <a href="../prescription/index.html"><i class="fas fa-file-signature"></i> Write Prescription</a>
+            <a href="../profile/index.html"><i class="fas fa-user-md"></i> Profile</a>
+            <a href="#" class="logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2>All Appointments</h2>
+            <div class="user-profile">
+                <span id="topbar-user-name" style="font-weight:500;"></span>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Patient Name</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="all-appointments">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="../../shared/common.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

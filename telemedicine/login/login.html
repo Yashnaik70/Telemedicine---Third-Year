@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TeleCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../shared/style.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body class="auth-page">
+    <!-- Floating orbs -->
+    <div class="orb"></div>
+    <div class="orb"></div>
+
+    <div class="auth-container card">
+        <div class="text-center">
+            <h2><i class="fas fa-heartbeat" style="color: var(--primary-light);"></i> TeleCare</h2>
+            <h3>Welcome Back</h3>
+            <p style="margin-bottom: 1.5rem; font-size: 0.9rem;">Enter your credentials to access your dashboard.</p>
+        </div>
+        <form id="login-form">
+            <div class="input-group">
+                <label><i class="fas fa-envelope" style="margin-right:5px; font-size:0.8rem;"></i> Email</label>
+                <input type="email" id="email" required placeholder="Enter your email">
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-lock" style="margin-right:5px; font-size:0.8rem;"></i> Password</label>
+                <input type="password" id="password" required placeholder="Enter your password">
+            </div>
+            <button type="submit" class="btn" style="width: 100%; margin-top: 1rem; padding: 0.8rem;">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+        </form>
+        <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem;">
+            Don't have an account? <a href="../register/register.html">Register</a>
+        </p>
+    </div>
+
+    <script type="module" src="../shared/common.js"></script>
+    <script type="module" src="login.js"></script>
+</body>
+</html>

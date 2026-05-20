@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Doctors - Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/style.css">
+</head>
+<body class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="logo">TeleCare Admin</div>
+        <nav class="sidebar-nav">
+            <a href="../dashboard/index.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="index.html" class="active"><i class="fas fa-user-md"></i> Manage Doctors</a>
+            <a href="../patients/index.html"><i class="fas fa-users"></i> Manage Patients</a>
+            <a href="../appointments/index.html"><i class="fas fa-calendar-check"></i> All Appointments</a>
+            <a href="#" class="logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2>Manage Doctors</h2>
+            <div class="user-profile">
+                <span id="topbar-user-name" style="font-weight:500;"></span>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="card" style="margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-plus"></i> Add New Doctor</h3>
+                <form id="add-doctor-form" style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end;">
+                    <div class="input-group" style="flex: 1; min-width: 200px;">
+                        <label>Name</label>
+                        <input type="text" id="doc-name" required placeholder="Dr. John Doe">
+                    </div>
+                    <div class="input-group" style="flex: 1; min-width: 200px;">
+                        <label>Specialty</label>
+                        <input type="text" id="doc-spec" required placeholder="Neurology">
+                    </div>
+                    <div class="input-group" style="flex: 1; min-width: 200px;">
+                        <label>Email</label>
+                        <input type="email" id="doc-email" required placeholder="john@tele.com">
+                    </div>
+                    <div class="input-group" style="flex: 1; min-width: 150px;">
+                        <label>Experience</label>
+                        <input type="text" id="doc-exp" required placeholder="5 yrs">
+                    </div>
+                    <button type="submit" class="btn"><i class="fas fa-plus-circle"></i> Add Doctor</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Specialization</th>
+                            <th>Experience</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="doctors-table">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="../../shared/common.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
